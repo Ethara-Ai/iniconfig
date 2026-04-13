@@ -30,7 +30,7 @@ class SectionWrapper:
         self.name = name
 
     def lineof(self, name: str) -> int | None:
-        return self.config.lineof(self.name, name)
+        pass
 
     @overload
     def get(self, key: str) -> str | None: ...
@@ -68,7 +68,7 @@ class SectionWrapper:
         default: _D | None = None,
         convert: Callable[[str], _T] | None = None,
     ) -> _D | _T | str | None:
-        return self.config.get(self.name, key, convert=convert, default=default)
+        pass
 
     def __getitem__(self, key: str) -> str:
         return self.config.sections[self.name][key]
@@ -77,13 +77,12 @@ class SectionWrapper:
         section: Mapping[str, str] = self.config.sections.get(self.name, {})
 
         def lineof(key: str) -> int:
-            return self.config.lineof(self.name, key)  # type: ignore[return-value]
+            pass
 
         yield from sorted(section, key=lineof)
 
     def items(self) -> Iterator[tuple[str, str]]:
-        for name in self:
-            yield name, self[name]
+        pass
 
 
 class IniConfig:
@@ -161,25 +160,10 @@ class IniConfig:
             config = IniConfig.parse("setup.cfg", strip_section_whitespace=True)
             # section names and keys have Unicode whitespace stripped
         """
-        fspath = os.fspath(path)
-
-        if data is None:
-            with open(fspath, encoding=encoding) as fp:
-                data = fp.read()
-
-        sections_data, sources = _parse.parse_ini_data(
-            fspath,
-            data,
-            strip_inline_comments=strip_inline_comments,
-            strip_section_whitespace=strip_section_whitespace,
-        )
-
-        # Call constructor with pre-parsed sections and sources
-        return cls(path=fspath, _sections=sections_data, _sources=sources)
+        pass
 
     def lineof(self, section: str, name: str | None = None) -> int | None:
-        lineno = self._sources.get((section, name))
-        return None if lineno is None else lineno + 1
+        pass
 
     @overload
     def get(
@@ -226,15 +210,7 @@ class IniConfig:
         default: _D | None = None,
         convert: Callable[[str], _T] | None = None,
     ) -> _D | _T | str | None:
-        try:
-            value: str = self.sections[section][name]
-        except KeyError:
-            return default
-        else:
-            if convert is not None:
-                return convert(value)
-            else:
-                return value
+        pass
 
     def __getitem__(self, name: str) -> SectionWrapper:
         if name not in self.sections:
